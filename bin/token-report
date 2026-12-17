@@ -1,0 +1,4 @@
+#!/bin/sh
+# Entry point: token-report [--top N] [--since 7d|YYYY-MM-DD] [--agent claude|codex|kimi] [--json]
+here=$(dirname "$(readlink -f "$0")")
+exec python3 "$here/../tools/token_report.py" "$@"

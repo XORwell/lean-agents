@@ -1,0 +1,18 @@
+# Grok Build: run tools without asking, but keep hard limits.
+# Merge into ~/.grok/config.toml (a project's .grok/config.toml cannot
+# make always-approve the default). Deny rules always win.
+
+[ui]
+permission_mode = "always-approve"   # "auto" (the TUI default) still asks often
+
+[permission]
+deny = [
+  "Bash(rm -rf /*)",
+  "Bash(rm -rf ~*)",
+  "Bash(sudo *)",
+  "Bash(git push --force*)",
+  "Bash(git push -f*)",
+  "Bash(git reset --hard*)",
+  "Read(~/.grok/auth.json)",
+  "Read(~/.ssh/**)",
+]

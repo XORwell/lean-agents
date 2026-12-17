@@ -1,0 +1,21 @@
+#!/bin/sh
+# Short test output for agents. Usage: scripts/t [test path or args...]
+# Full log goes to ${TMPDIR:-/tmp}/t.log; only the tail is printed.
+# Override the runner: T_CMD="npm test --" scripts/t
+# Override the tail length: T_LINES=60 scripts/t
+log="${TMPDIR:-/tmp}/t.log"
+lines="${T_LINES:-30}"
+if [ -n "$T_CMD" ]; then cmd="$T_CMD"
+elif [ -f pyproject.toml ] || [ -f pytest.ini ] || [ -f setup.cfg ] || [ -d tests ] && command -v pytest >/dev/null 2>&1; then
+  cmd="pytest -q -x --tb=line"
+elif [ -f package.json ]; then cmd="npm test --silent --"
+elif [ -f go.mod ]; then cmd="go test"; [ $# -eq 0 ] && set -- ./...
+elif [ -f Cargo.toml ]; then cmd="cargo test -q"
+else cmd="python3 -m unittest -q"
+fi
+# shellcheck disable=SC2086
+$cmd "$@" >"$log" 2>&1
+rc=$?
+tail -n "$lines" "$log"
+[ $rc -eq 0 ] && echo "[t] ok ($cmd)" || echo "[t] FAILED rc=$rc ($cmd) - full log: $log"
+exit $rc
