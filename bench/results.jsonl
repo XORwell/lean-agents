@@ -1,0 +1,4 @@
+{"variant": "A", "run": 1, "total": 196973, "cache_read": 163680, "cache_write": 31208, "input": 1273, "output": 812, "turns": 5, "seconds": 23, "cost_usd": 0.1492383, "green": true, "error": false}
+{"variant": "B", "run": 1, "total": 124535, "cache_read": 103353, "cache_write": 18996, "input": 1422, "output": 764, "turns": 5, "seconds": 23, "cost_usd": 0.0939457, "green": true, "error": false}
+{"variant": "A", "run": 2, "total": 156836, "cache_read": 125720, "cache_write": 29048, "input": 1271, "output": 797, "turns": 5, "seconds": 21, "cost_usd": 0.1366483, "green": true, "error": false}
+{"variant": "B", "run": 2, "total": 124475, "cache_read": 103638, "cache_write": 18704, "input": 1422, "output": 711, "turns": 4, "seconds": 19, "cost_usd": 0.0922762, "green": true, "error": false}
