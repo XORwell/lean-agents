@@ -22,4 +22,9 @@ for d in "$src"/skills/*/; do
   copy "skills/$n/SKILL.md" ".claude/skills/$n/SKILL.md"
 done
 echo
-echo "Next: fill in the repo map in AGENTS.md. Measure with: $src/bin/token-report --since 7d"
+echo "Next:"
+echo "  1. Turn off the MCP servers and plugins this project doesn't need: run 'claude mcp list'"
+echo "     and 'claude plugin list', then add them to .claude/settings.json as shown in"
+echo "     $src/starter/.claude/settings.example.json"
+echo "  2. Fill in the repo map in AGENTS.md."
+echo "  3. Measure with: $src/bin/token-report --since 7d"

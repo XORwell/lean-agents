@@ -1,0 +1,8 @@
+{
+  "deniedMcpServers": [
+    { "serverName": "<local MCP server this project doesn't need>" }
+  ],
+  "enabledPlugins": {
+    "<plugin>@<marketplace>": false
+  }
+}

@@ -17,7 +17,7 @@ bench/tools.sh path/to/settings.json
 | `starter/.claude/settings.json` alone | 133 | 105 | 32.8k tokens |
 | starter + the four keys below | 25 | 0 | 25.2k tokens |
 
-The starter file alone changes nothing on this machine: `enableAllProjectMcpServers: false` only affects servers from a project `.mcp.json`.
+The starter file as it was then (without `disableClaudeAiConnectors`) changed nothing on this machine: `enableAllProjectMcpServers: false` only affects servers from a project `.mcp.json`. The starter now sets `disableClaudeAiConnectors: true`; the other keys name your own servers and plugins, so they live in [`starter/.claude/settings.example.json`](../starter/.claude/settings.example.json). The current starter alone has not been measured separately.
 The tools came from the user's own setup (claude.ai connectors, local MCP servers, plugins).
 Turning those off for the project is what saved **7.6k tokens on every request**:
 
@@ -65,3 +65,4 @@ Model `sonnet`, 2 runs per variant. Raw numbers: [results.jsonl](results.jsonl).
 - Most of the difference is the smaller context per request (table 1: ~7.6k tokens × ~5 requests, plus the cache write of it). The brief and the token rules hardly mattered on a task this small: both variants needed 4 to 5 turns.
 - The big savings the kit aims at, shorter sessions and less tool output in long sessions, are not measured here. A 5-turn task can't show them.
 - The baseline depends on how many connectors, MCP servers and plugins the user has. With none, A and B would be close.
+- Quality is only checked as "test green", which both variants always were. See [What about quality?](../README.md#what-about-quality) for the risks and the metrics a quality benchmark should use (first-pass acceptance in review, rework rounds, CI green on the first push).
