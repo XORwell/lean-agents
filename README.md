@@ -66,6 +66,7 @@ The last column says whether a saving was **measured** (with the source) or is *
 | `starter/.claude/settings.json` (+ `settings.example.json`) | Turns off claude.ai connectors and auto-enabled project MCP servers, caps Bash output, a few safe allows. The example file shows how to turn off your own MCP servers and plugins. | **Measured:** with connectors, unused MCP servers and plugins off, 133 → 25 tools and −7.6k tokens per request (32.8k → 25.2k); most of the −30% in the A/B. Without the user-specific keys the saving depends on your setup: the [bench](bench/README.md) machine's tools came mostly from connectors, local MCP servers and plugins. |
 | `starter/scripts/t` | Test wrapper: full log to a file, only the tail on screen. | **Expected:** same as lean-tests, without having to remember the flags. |
 | `starter/{codex,kimi,pi,grok}/` | Short per-agent notes. Grok config runs tools without approval prompts, with deny rules as hard limits. | **Expected:** settings that keep each tool lean. |
+| `mcp/project-knowledge/` | Read-only MCP server (stdio) for any repo: `rules()`, `decisions(file\|#issue\|topic)`, `adr(n)`, `tickets()`, `search()`, `map()`. Short answers with `path:line` / `#issue`. [README](mcp/project-knowledge/README.md) | **Measured:** one ADR question costs 100–350 tokens instead of ~87k for reading a 236 kB status doc whole; the tool list costs 856 tokens. |
 
 Skills use the `SKILL.md` format (frontmatter `name` / `description`). `install.sh` puts them in `.claude/skills/`. Other agents can be pointed at the files directly.
 
@@ -97,7 +98,7 @@ Sources read, nothing else:
 - `~/.codex/sessions/**/*.jsonl`: `token_count` events
 - `~/.kimi-code/sessions/*/session_*/agents/*/wire.jsonl`: `usage.record` events
 
-Unknown lines and formats are skipped. Tests: `python3 -m unittest discover -s tests -q`.
+Unknown lines and formats are skipped. Tests: `python3 -m unittest discover -s tests -q` (project-knowledge: see [its README](mcp/project-knowledge/README.md#tests)).
 
 ## License
 
